@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Rehal design tokens — source: design-system tokens/colors.css. Primary = brand indigo. */
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-primary: #262478;
+  --color-primary-50: #f2f2fa;
+  --color-primary-100: #e3e3f6;
+  --color-primary-200: #c8c7ed;
+  --color-primary-300: #a3a2e1;
+  --color-primary-400: #7573d2;
+  --color-primary-500: #4b49be;
+  --color-primary-600: #3634a0;
+  --color-primary-700: #262478;
+  --color-primary-800: #1d1b5c;
+  --color-primary-900: #15143f;
+
+  --color-accent: #70309a;
+  --color-accent-50: #f8f2fb;
+  --color-accent-100: #efe3f7;
+  --color-accent-200: #e0cbef;
+  --color-accent-300: #cea9e5;
+  --color-accent-400: #b885d9;
+  --color-accent-500: #a263cb;
+  --color-accent-600: #8a44b8;
+  --color-accent-700: #70309a;
+  --color-accent-800: #552473;
+  --color-accent-900: #3b1852;
+
+  --color-lavender-50: #f1f0f6;
+  --color-lavender-100: #e4e1ec;
+  --color-lavender-200: #cfcbde;
+
+  --color-ink: #191830;
+  --color-ink-700: #333250;
+  --color-mist-700: #4a4964;
+  --color-mist-500: #75748c;
+  --color-mist-400: #9c9bb0;
+  --color-mist-300: #c4c3d2;
+  --color-mist-200: #dddce6;
+  --color-mist-100: #edecf2;
+  --color-mist-50: #f7f7fa;
+
+  --color-ok: #1f7a4d;
+  --color-ok-soft: #dcf2e6;
+  --color-warn: #9a6a14;
+  --color-warn-soft: #faefd6;
+  --color-err: #b3372e;
+  --color-err-soft: #fadedc;
+
+  --shadow-card: 0 1px 3px rgba(38, 36, 120, 0.08);
+  --shadow-pop: 0 8px 24px rgba(25, 24, 48, 0.14);
+  --shadow-drawer: -12px 0 40px rgba(25, 24, 48, 0.18);
+}
+
+body {
+  @apply bg-mist-50 text-ink font-sans antialiased;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* AG Grid row-level styling hooks */
+.row-void .ag-cell { color: var(--color-mist-300); }
+
+/* Live-map aircraft ping — animates the SVG circle r attribute */
+@keyframes ping-ring {
+  0% { r: 7; opacity: 0.5; }
+  100% { r: 16; opacity: 0; }
+}
+.plane-ping { animation: ping-ring 1.8s ease-out infinite; }
